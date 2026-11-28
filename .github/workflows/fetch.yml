@@ -1,0 +1,30 @@
+name: Fetch app files
+on:
+  push:
+    paths: ['.github/workflows/fetch.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download files
+        run: |
+          get() { curl -sSL -o "$1" "https://drive.usercontent.google.com/download?id=$2&export=download&confirm=t"; echo "$3  $1" | sha256sum -c; }
+          get app.js 1Dk067RwtVcZ9npQG92fGuv7TE_FBfctP c1fc85a7850b7be3ce87cccd89440beb54078ff1afb121410fff9b80618b9699
+          get icon-180.png 171jeiylO05o-W2q0byFS6KzoWaB8QJOY 078428413250a70ea911a3ae68983e1a06edabec9cafd4d42ad4d8cc79933177
+          get icon-192.png 1N7odwYquRlSsbEEIgW2fB6AZxwVNmJMT 179fe8d5e94d5e0043dfd890003465c4b12bcae21e59b44918d381cece4ee6b6
+          get icon-512.png 1fQjACR15MiQpBYeyAMBICylGHZT8wJyW 6235a1f0fe9297ee270965d01e1c4e5b6900a102ea494ab36d5ba45a4ba2bb09
+          get index.html 1TV-tWB6li9cYCa8kKY462JYgDi_DHGgb b5ff05cedc14cc8fc652b93a62daaea00e4e7c75b7b4037026ebebf5664cb543
+          get manifest.webmanifest 14UV9M3fjJPH4fFIoycHqNbQY34X7yU-I 029f8e76c91521d47aa4b982a19cb485d884d2af63daed658c7ef2887cb8405b
+          get splash.jpg 1ukZ90C3qS2Gzk_GHWjB2PyK7fvm7LZ9V 54b6621abcaf253436b68bbee3efe7797a9b55332266c0a75c5667f8c7179f4b
+          get sw.js 12rV2bgb91YthzGoUuwAWd1OVZdUZyxgK 9e5666b65b359dfd689e69d13ff822a4b69abe691a1ca4d0a3ef4a1818db357f
+      - name: Commit
+        run: |
+          git config user.name "manirbarman"
+          git config user.email "manirbarman@users.noreply.github.com"
+          git add app.js icon-180.png icon-192.png icon-512.png index.html manifest.webmanifest splash.jpg sw.js
+          git commit -m "Add SD Interiors iPhone web app"
+          git push
